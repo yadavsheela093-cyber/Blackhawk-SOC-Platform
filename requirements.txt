@@ -1,0 +1,3 @@
+# Dependency for attacker.py (the traffic-simulation script at the project root).
+# Backend dependencies live in backend/requirements.txt.
+requests==2.31.0

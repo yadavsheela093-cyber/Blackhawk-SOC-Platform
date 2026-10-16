@@ -1,0 +1,92 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Dark Mode (default) ── */
+:root, [data-theme="dark"] {
+  --bg-base:    #080c12;
+  --bg-panel:   #0d1420;
+  --bg-card:    #111927;
+  --bg-hover:   #162030;
+  --border:     #1e2d42;
+  --border-dim: #151f2e;
+
+  --accent:     #00c8ff;
+  --accent-dim: rgba(0,200,255,0.12);
+  --accent-glow:rgba(0,200,255,0.35);
+
+  --green:  #00e676;
+  --yellow: #ffb300;
+  --red:    #ff3d5a;
+  --purple: #bf6fff;
+  --orange: #ff7043;
+
+  --text-primary:  #e8edf5;
+  --text-secondary:#7a8fa8;
+  --text-dim:      #4a5d72;
+
+  --font-ui:   'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius:    8px;
+  --radius-lg: 14px;
+
+  --sidebar-bg: #060a0f;
+  --sidebar-border: #111e30;
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+/* ── Light Mode ── */
+[data-theme="light"] {
+  --bg-base:    #f0f4f8;
+  --bg-panel:   #ffffff;
+  --bg-card:    #f8fafc;
+  --bg-hover:   #edf2f7;
+  --border:     #cbd5e0;
+  --border-dim: #e2e8f0;
+
+  --accent:     #0096c7;
+  --accent-dim: rgba(0,150,199,0.12);
+  --accent-glow:rgba(0,150,199,0.3);
+
+  --green:  #00a854;
+  --yellow: #d69e2e;
+  --red:    #e53e3e;
+  --purple: #805ad5;
+  --orange: #dd6b20;
+
+  --text-primary:  #1a202c;
+  --text-secondary:#4a5568;
+  --text-dim:      #718096;
+
+  --sidebar-bg: #1a202c;
+  --sidebar-border: #2d3748;
+  --shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s, color 0.2s;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+button { font-family: var(--font-ui); cursor: pointer; }
+input  { font-family: var(--font-ui); }
+a { text-decoration: none; color: inherit; }
+
+.mono { font-family: var(--font-mono); }
+
+/* ── Notification badge pulse ── */
+@keyframes notif-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 61, 90, 0.6); }
+  70%  { box-shadow: 0 0 0 6px rgba(255, 61, 90, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 61, 90, 0); }
+}
+.notif-pulse { animation: notif-pulse 1.5s infinite; }
